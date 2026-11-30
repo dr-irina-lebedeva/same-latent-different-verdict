@@ -27,9 +27,9 @@ def roundtrip(enc, dec, name, src, i):
 
 
 def decode():
-    for name in DECS:
+    for name in sys.argv[2:] or DECS:
         enc = M.load_vae("orig", DEV)
-        dec = V3.load_cons(a)[0] if name == "cons" else enc if name == "orig" else M.load_vae(name, DEV)
+        dec = V3.load_cons(a)[0].half() if name == "cons" else enc if name == "orig" else M.load_vae(name, DEV)
         for fr in FRAMES:
             o = OUT / "rt" / fr / name; o.mkdir(parents=True, exist_ok=True)
             for i in range(NEV):
@@ -93,7 +93,8 @@ def check():
     """Mac scores must match the paper's stored scores on the stored images."""
     old = {"bfree": "sd15_main_n300_v4/bfree_scores_v4.csv", "commfor": "sd15_main_n300/v3_new_scores.csv", "npr": "sd15_main_n300/scores_all.csv"}
     for name, det in detectors():
-        o = pd.read_csv(ROOT / "scores" / old[name]); o = o[o.detector == name].set_index(["group", "decoder", "idx"]).score
+        o = pd.concat([pd.read_csv(ROOT / "scores" / f) for f in (old[name], "sd15_main_n300/v3_base_scores.csv")])
+        o = o.drop_duplicates(["group", "decoder", "idx", "detector"]); o = o[o.detector == name].set_index(["group", "decoder", "idx"]).score
         sd = o.loc[[("real", "none"), ("gen", "orig")][0]].std()
         df = [abs(det(Image.open(IMG / p / f"{i:04d}.png")) - o[(g, d, i)]) for g, d, p in
               [("real", "none", "data/real"), ("gen", "orig", "png/gen/orig"), ("gen", "cons", "png/gen/cons")] for i in range(15)]
@@ -104,9 +105,9 @@ def check():
 def check_decode():
     """Mac round trip of the stored COCO photos vs the stored round-trip PNGs (mean abs pixel difference, 0-255)."""
     import numpy as np
-    for name in DECS:
+    for name in sys.argv[2:] or DECS:
         enc = M.load_vae("orig", DEV)
-        dec = V3.load_cons(a)[0] if name == "cons" else enc if name == "orig" else M.load_vae(name, DEV)
+        dec = V3.load_cons(a)[0].half() if name == "cons" else enc if name == "orig" else M.load_vae(name, DEV)
         ds = [np.abs(np.asarray(roundtrip(enc, dec, name, IMG / "data/real" / f"{i:04d}.png", i)).astype(int)
                      - np.asarray(Image.open(IMG / "png/real_enc" / name / f"{i:04d}.png").convert("RGB")).astype(int)).mean() for i in range(4)]
         print(name, [round(float(x), 3) for x in ds], flush=True); del enc, dec; M.free(DEV)
