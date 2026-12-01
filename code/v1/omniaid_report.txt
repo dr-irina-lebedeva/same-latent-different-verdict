@@ -8,8 +8,8 @@ SD1.5 png nominal 5% actual FPR 16/300 thr 0.37900 ties at thr 0
   ftmse: TPR 300/300 drop 0.0 [0,0] AUROC 1.000 round trip of COCO photos 300/300 mean shift -0.03 sd
   taesd: TPR 300/300 drop 0.0 [0,0] AUROC 1.000 round trip of COCO photos 300/300 mean shift -0.03 sd
   cons: TPR 300/300 drop 0.0 [0,0] AUROC 1.000 round trip of COCO photos 299/300 mean shift -0.09 sd
-RAISE native png 1%: untouched 0/300 {'orig': '217/300', 'ftmse': '229/300', 'taesd': '282/300'} {'gen orig': 300, 'gen ftmse': 300, 'gen taesd': 300, 'gen cons': 295} COCO thr untouched 1
-RAISE ds448 png 1%: untouched 5/300 {'orig': '296/300', 'ftmse': '266/300', 'taesd': '299/300'} {'gen orig': 300, 'gen ftmse': 300, 'gen taesd': 300, 'gen cons': 300} COCO thr untouched 1
+RAISE native png 1%: untouched 0/300 {'orig': '217/300', 'ftmse': '229/300', 'taesd': '282/300', 'cons': '95/300'} {'gen orig': 300, 'gen ftmse': 300, 'gen taesd': 300, 'gen cons': 295} COCO thr untouched 1
+RAISE ds448 png 1%: untouched 5/300 {'orig': '296/300', 'ftmse': '266/300', 'taesd': '299/300', 'cons': '174/300'} {'gen orig': 300, 'gen ftmse': 300, 'gen taesd': 300, 'gen cons': 300} COCO thr untouched 1
 SD1.5 q95 nominal 1% actual FPR 1/300 thr 0.77748 ties at thr 0
   orig: TPR 278/300 drop 0.0 [0,0] AUROC 0.998 round trip of COCO photos 260/300 mean shift +0.00 sd
   ftmse: TPR 161/300 drop 39.0 [32,45] AUROC 0.972 round trip of COCO photos 142/300 mean shift -0.43 sd
@@ -20,5 +20,5 @@ SD1.5 q95 nominal 5% actual FPR 13/300 thr 0.57971 ties at thr 0
   ftmse: TPR 244/300 drop 17.0 [9,23] AUROC 0.972 round trip of COCO photos 222/300 mean shift -0.43 sd
   taesd: TPR 283/300 drop 4.0 [1,7] AUROC 0.991 round trip of COCO photos 276/300 mean shift -0.22 sd
   cons: TPR 222/300 drop 24.3 [17,32] AUROC 0.954 round trip of COCO photos 144/300 mean shift -0.60 sd
-RAISE native q95 1%: untouched 4/300 {'orig': '183/300', 'ftmse': '97/300', 'taesd': '256/300'} {'gen orig': 299, 'gen ftmse': 284, 'gen taesd': 297, 'gen cons': 271} COCO thr untouched 0
-RAISE ds448 q95 1%: untouched 5/300 {'orig': '229/300', 'ftmse': '104/300', 'taesd': '251/300'} {'gen orig': 299, 'gen ftmse': 281, 'gen taesd': 297, 'gen cons': 265} COCO thr untouched 0
+RAISE native q95 1%: untouched 4/300 {'orig': '183/300', 'ftmse': '97/300', 'taesd': '256/300', 'cons': '58/300'} {'gen orig': 299, 'gen ftmse': 284, 'gen taesd': 297, 'gen cons': 271} COCO thr untouched 0
+RAISE ds448 q95 1%: untouched 5/300 {'orig': '229/300', 'ftmse': '104/300', 'taesd': '251/300', 'cons': '69/300'} {'gen orig': 299, 'gen ftmse': 281, 'gen taesd': 297, 'gen cons': 265} COCO thr untouched 0
