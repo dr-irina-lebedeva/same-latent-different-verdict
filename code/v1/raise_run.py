@@ -76,17 +76,22 @@ def items():
     for i in range(1000): yield "coco", "calib", "none", i, IMG / "data/calib" / f"{i:04d}.png"
 
 
+def score_with(name, det, its):
+    """Score what is not in the CSV yet (the Consistency Decoder images arrive later)."""
+    fp = OUT / f"scores_{name}.csv"; cols = ["set", "group", "decoder", "idx", "fmt"]
+    old = pd.read_csv(fp, keep_default_na=False, dtype={"score": float}) if fp.exists() else pd.DataFrame(columns=cols + ["score"])
+    have = set(old[cols[:4]].itertuples(index=False, name=None)); rows = []
+    todo = [x for x in its if x[:4] not in have and x[4].exists()]
+    print(name, "to score:", len(todo), flush=True)
+    for fr, g, d, i, p in todo:
+        im = Image.open(p).convert("RGB")
+        rows += [(fr, g, d, i, "png", det(im)), (fr, g, d, i, "q95", det(J.jpeg(im, 95)))]
+    if rows: pd.concat([old, pd.DataFrame(rows, columns=cols + ["score"])]).to_csv(fp, index=False)
+
+
 def score():
     for name, det in detectors():
-        fp = OUT / f"scores_{name}.csv"
-        if fp.exists(): print("skip", name); continue
-        rows = []
-        for k, (fr, g, d, i, p) in enumerate(items()):
-            if not p.exists(): continue
-            im = Image.open(p).convert("RGB")
-            rows += [(fr, g, d, i, "png", det(im)), (fr, g, d, i, "q95", det(J.jpeg(im, 95)))]
-            if k % 500 == 0: print(name, k, flush=True)
-        pd.DataFrame(rows, columns=["set", "group", "decoder", "idx", "fmt", "score"]).to_csv(fp, index=False)
+        score_with(name, det, items())
 
 
 def check():

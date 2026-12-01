@@ -33,6 +33,10 @@ def items():
 
 if __name__ == "__main__":
     m = load(); rows = []; smoke = len(sys.argv) > 1
+    if not smoke:
+        with torch.no_grad():
+            RR.score_with("omniaid", lambda im: float(m(tf(im)[None].to(RR.DEV)).flatten()[0]), items())
+        print("OMNI_DONE"); sys.exit()
     its = [x for x in items() if x[4].exists()]
     if smoke: its = [x for x in its if x[3] < 4 and x[0] in ("gen", "coco")]
     with torch.no_grad():
