@@ -17,6 +17,7 @@ cfg = types.SimpleNamespace(CLIP_path="openai/clip-vit-large-patch14-336", num_e
 tf = T.Compose([T.Resize((336, 336)), T.ToTensor(), T.Normalize([0.48145466, 0.4578275, 0.40821073], [0.26862954, 0.26130258, 0.27577711])])
 
 def load():
+    import argparse; torch.serialization.add_safe_globals([argparse.Namespace])   # plain settings object in the checkpoint; the safe loader stays on
     m = OmniAID(cfg); sd = torch.load(hf_hub_download("Yunncheng/OmniAID", "ckpt/checkpoint_omniaid_v2.pth"), map_location="cpu", mmap=True, weights_only=True)
     sd = sd.get("model", sd); sd = {k.removeprefix("module."): v for k, v in sd.items()}
     miss, unexp = m.load_state_dict(sd, strict=False)
