@@ -1,0 +1,290 @@
+## runs/sdxl
+  detector frame fmt FPR decoder     TPR            drop  AUROC actual_FPR roundtrip  usable  effect
+  aero_own  crop png  1%    orig 276/300       0.0 [0,0]  1.000      0/300   274/300    True   False
+  aero_own  crop png  1% fp16fix 276/300      0.0 [-1,1]  1.000      0/300   273/300    True   False
+  aero_own  crop png  1% taesdxl  51/300    75.0 [61,80]  0.914      0/300     1/300    True    True
+  aero_own  crop png  5%    orig 299/300       0.0 [0,0]  1.000     12/300   299/300    True   False
+  aero_own  crop png  5% fp16fix 299/300       0.0 [0,0]  1.000     12/300   298/300    True   False
+  aero_own  crop png  5% taesdxl 182/300    39.0 [32,47]  0.914     12/300    47/300    True    True
+  aero_own  crop q95  1%    orig 124/300       0.0 [0,0]  0.988      0/300   127/300   False   False
+  aero_own  crop q95  1% fp16fix 126/300     -0.7 [-3,1]  0.988      0/300   127/300   False   False
+  aero_own  crop q95  1% taesdxl  13/300    37.0 [19,53]  0.874      0/300     0/300   False   False
+  aero_own  crop q95  5%    orig 273/300       0.0 [0,0]  0.988     13/300   280/300    True   False
+  aero_own  crop q95  5% fp16fix 273/300      0.0 [-1,1]  0.988     13/300   282/300    True   False
+  aero_own  crop q95  5% taesdxl 146/300    42.3 [36,48]  0.874     13/300    38/300    True    True
+  aero_own  full png  1%    orig 270/300       0.0 [0,0]  1.000      0/300              True   False
+  aero_own  full png  1% fp16fix 270/300      0.0 [-1,2]  1.000      0/300              True   False
+  aero_own  full png  1% taesdxl  22/300    82.7 [69,86]  0.911      0/300              True    True
+  aero_own  full png  5%    orig 300/300       0.0 [0,0]  1.000     13/300              True   False
+  aero_own  full png  5% fp16fix 300/300       0.0 [0,0]  1.000     13/300              True   False
+  aero_own  full png  5% taesdxl 165/300    45.0 [37,55]  0.911     13/300              True    True
+  aero_own  full q95  1%    orig  73/300       0.0 [0,0]  0.983      0/300             False   False
+  aero_own  full q95  1% fp16fix  74/300     -0.3 [-2,1]  0.983      0/300             False   False
+  aero_own  full q95  1% taesdxl   8/300    21.7 [10,50]  0.865      0/300             False   False
+  aero_own  full q95  5%    orig 261/300       0.0 [0,0]  0.983     11/300              True   False
+  aero_own  full q95  5% fp16fix 262/300     -0.3 [-2,1]  0.983     11/300              True   False
+  aero_own  full q95  5% taesdxl 111/300    50.0 [41,55]  0.865     11/300              True    True
+ aero_sd15  crop png  1%    orig  78/300       0.0 [0,0]  0.948      0/300     9/300   False   False
+ aero_sd15  crop png  1% fp16fix  76/300      0.7 [-1,3]  0.947      0/300     9/300   False   False
+ aero_sd15  crop png  1% taesdxl  68/300      3.3 [-0,9]  0.918      0/300     4/300   False   False
+ aero_sd15  crop png  5%    orig 206/300       0.0 [0,0]  0.948     13/300    88/300    True   False
+ aero_sd15  crop png  5% fp16fix 208/300     -0.7 [-2,1]  0.947     13/300    89/300    True   False
+ aero_sd15  crop png  5% taesdxl 187/300      6.3 [4,11]  0.918     13/300    52/300    True   False
+ aero_sd15  crop q95  1%    orig  26/300       0.0 [0,0]  0.906      0/300     1/300   False   False
+ aero_sd15  crop q95  1% fp16fix  26/300      0.0 [-2,1]  0.907      0/300     1/300   False   False
+ aero_sd15  crop q95  1% taesdxl  20/300      2.0 [-1,6]  0.879      0/300     1/300   False   False
+ aero_sd15  crop q95  5%    orig 165/300       0.0 [0,0]  0.906     12/300    61/300    True   False
+ aero_sd15  crop q95  5% fp16fix 167/300     -0.7 [-2,1]  0.907     12/300    63/300    True   False
+ aero_sd15  crop q95  5% taesdxl 150/300       5.0 [1,8]  0.879     12/300    40/300    True   False
+     bfree  crop png  1%    orig 300/300       0.0 [0,0]  1.000      8/300   294/300    True   False
+     bfree  crop png  1% fp16fix 300/300       0.0 [0,0]  1.000      8/300   293/300    True   False
+     bfree  crop png  1% taesdxl 300/300       0.0 [0,0]  1.000      8/300   300/300    True   False
+     bfree  crop png  5%    orig 300/300       0.0 [0,0]  1.000     14/300   295/300    True   False
+     bfree  crop png  5% fp16fix 300/300       0.0 [0,0]  1.000     14/300   295/300    True   False
+     bfree  crop png  5% taesdxl 300/300       0.0 [0,0]  1.000     14/300   300/300    True   False
+     bfree  crop q95  1%    orig 300/300       0.0 [0,0]  1.000      5/300   294/300    True   False
+     bfree  crop q95  1% fp16fix 300/300       0.0 [0,0]  1.000      5/300   289/300    True   False
+     bfree  crop q95  1% taesdxl 300/300       0.0 [0,0]  1.000      5/300   300/300    True   False
+     bfree  crop q95  5%    orig 300/300       0.0 [0,0]  1.000     14/300   295/300    True   False
+     bfree  crop q95  5% fp16fix 300/300       0.0 [0,0]  1.000     14/300   295/300    True   False
+     bfree  crop q95  5% taesdxl 300/300       0.0 [0,0]  1.000     14/300   300/300    True   False
+     bfree  full png  1%    orig 300/300       0.0 [0,0]  1.000      4/300              True   False
+     bfree  full png  1% fp16fix 300/300       0.0 [0,0]  1.000      4/300              True   False
+     bfree  full png  1% taesdxl 300/300       0.0 [0,0]  1.000      4/300              True   False
+     bfree  full png  5%    orig 300/300       0.0 [0,0]  1.000     12/300              True   False
+     bfree  full png  5% fp16fix 300/300       0.0 [0,0]  1.000     12/300              True   False
+     bfree  full png  5% taesdxl 300/300       0.0 [0,0]  1.000     12/300              True   False
+     bfree  full q95  1%    orig 300/300       0.0 [0,0]  1.000      3/300              True   False
+     bfree  full q95  1% fp16fix 300/300       0.0 [0,0]  1.000      3/300              True   False
+     bfree  full q95  1% taesdxl 300/300       0.0 [0,0]  1.000      3/300              True   False
+     bfree  full q95  5%    orig 300/300       0.0 [0,0]  1.000     14/300              True   False
+     bfree  full q95  5% fp16fix 300/300       0.0 [0,0]  1.000     14/300              True   False
+     bfree  full q95  5% taesdxl 300/300       0.0 [0,0]  1.000     14/300              True   False
+   commfor  crop png  1%    orig 300/300       0.0 [0,0]  1.000      6/300   265/300    True   False
+   commfor  crop png  1% fp16fix 300/300       0.0 [0,0]  1.000      6/300   266/300    True   False
+   commfor  crop png  1% taesdxl 300/300       0.0 [0,0]  1.000      6/300   300/300    True   False
+   commfor  crop png  5%    orig 300/300       0.0 [0,0]  1.000     13/300   290/300    True   False
+   commfor  crop png  5% fp16fix 300/300       0.0 [0,0]  1.000     13/300   290/300    True   False
+   commfor  crop png  5% taesdxl 300/300       0.0 [0,0]  1.000     13/300   300/300    True   False
+   commfor  crop q95  1%    orig 300/300       0.0 [0,0]  1.000      5/300   208/300    True   False
+   commfor  crop q95  1% fp16fix 300/300       0.0 [0,0]  1.000      5/300   213/300    True   False
+   commfor  crop q95  1% taesdxl 300/300       0.0 [0,0]  1.000      5/300   300/300    True   False
+   commfor  crop q95  5%    orig 300/300       0.0 [0,0]  1.000     15/300   257/300    True   False
+   commfor  crop q95  5% fp16fix 300/300       0.0 [0,0]  1.000     15/300   266/300    True   False
+   commfor  crop q95  5% taesdxl 300/300       0.0 [0,0]  1.000     15/300   300/300    True   False
+   commfor  full png  1%    orig 300/300       0.0 [0,0]  1.000      2/300              True   False
+   commfor  full png  1% fp16fix 300/300       0.0 [0,0]  1.000      2/300              True   False
+   commfor  full png  1% taesdxl 300/300       0.0 [0,0]  1.000      2/300              True   False
+   commfor  full png  5%    orig 300/300       0.0 [0,0]  1.000     19/300              True   False
+   commfor  full png  5% fp16fix 300/300       0.0 [0,0]  1.000     19/300              True   False
+   commfor  full png  5% taesdxl 300/300       0.0 [0,0]  1.000     19/300              True   False
+   commfor  full q95  1%    orig 300/300       0.0 [0,0]  1.000      2/300              True   False
+   commfor  full q95  1% fp16fix 300/300       0.0 [0,1]  1.000      2/300              True   False
+   commfor  full q95  1% taesdxl 300/300       0.0 [0,1]  1.000      2/300              True   False
+   commfor  full q95  5%    orig 300/300       0.0 [0,0]  1.000     19/300              True   False
+   commfor  full q95  5% fp16fix 300/300       0.0 [0,0]  1.000     19/300              True   False
+   commfor  full q95  5% taesdxl 300/300       0.0 [0,0]  1.000     19/300              True   False
+       npr  crop png  1%    orig 155/300       0.0 [0,0]  0.974      1/300    93/300    True   False
+       npr  crop png  1% fp16fix 156/300     -0.3 [-4,2]  0.975      1/300   101/300    True   False
+       npr  crop png  1% taesdxl 108/300     15.7 [7,21]  0.959      1/300    63/300    True    True
+       npr  crop png  5%    orig 254/300       0.0 [0,0]  0.974     20/300   240/300    True   False
+       npr  crop png  5% fp16fix 258/300     -1.3 [-4,2]  0.975     20/300   250/300    True   False
+       npr  crop png  5% taesdxl 213/300     13.7 [9,19]  0.959     20/300   227/300    True    True
+       npr  crop q95  1%    orig   0/300       0.0 [0,0]  0.238      5/300     1/300   False   False
+       npr  crop q95  1% fp16fix   0/300       0.0 [0,0]  0.238      5/300     0/300   False   False
+       npr  crop q95  1% taesdxl   0/300       0.0 [0,0]  0.299      5/300     0/300   False   False
+       npr  crop q95  5%    orig   0/300       0.0 [0,0]  0.238     18/300     8/300   False   False
+       npr  crop q95  5% fp16fix   0/300       0.0 [0,0]  0.238     18/300     9/300   False   False
+       npr  crop q95  5% taesdxl   0/300       0.0 [0,0]  0.299     18/300     0/300   False   False
+       npr  full png  1%    orig 209/300       0.0 [0,0]  0.982      3/300              True   False
+       npr  full png  1% fp16fix 219/300    -3.3 [-6,-0]  0.984      3/300              True   False
+       npr  full png  1% taesdxl 176/300     11.0 [3,17]  0.974      3/300              True    True
+       npr  full png  5%    orig 276/300       0.0 [0,0]  0.982     22/300              True   False
+       npr  full png  5% fp16fix 281/300     -1.7 [-4,0]  0.984     22/300              True   False
+       npr  full png  5% taesdxl 258/300      6.0 [2,11]  0.974     22/300              True   False
+       npr  full q95  1%    orig   0/300       0.0 [0,0]  0.270      6/300             False   False
+       npr  full q95  1% fp16fix   0/300       0.0 [0,0]  0.271      6/300             False   False
+       npr  full q95  1% taesdxl   0/300       0.0 [0,0]  0.359      6/300             False   False
+       npr  full q95  5%    orig   0/300       0.0 [0,0]  0.270     18/300             False   False
+       npr  full q95  5% fp16fix   0/300       0.0 [0,0]  0.271     18/300             False   False
+       npr  full q95  5% taesdxl   0/300       0.0 [0,0]  0.359     18/300             False   False
+   omniaid  crop png  1%    orig 297/300       0.0 [0,0]  0.999      4/300   296/300    True   False
+   omniaid  crop png  1% fp16fix 295/300      0.7 [-0,1]  0.999      4/300   298/300    True   False
+   omniaid  crop png  1% taesdxl 297/300      0.0 [-2,1]  0.999      4/300   300/300    True   False
+   omniaid  crop png  5%    orig 300/300       0.0 [0,0]  0.999     16/300   300/300    True   False
+   omniaid  crop png  5% fp16fix 300/300       0.0 [0,0]  0.999     16/300   300/300    True   False
+   omniaid  crop png  5% taesdxl 300/300       0.0 [0,1]  0.999     16/300   300/300    True   False
+   omniaid  crop q95  1%    orig  79/300       0.0 [0,0]  0.917      4/300    96/300   False   False
+   omniaid  crop q95  1% fp16fix  81/300     -0.7 [-4,5]  0.912      4/300    93/300   False   False
+   omniaid  crop q95  1% taesdxl 131/300 -17.3 [-23,-11]  0.950      4/300   178/300   False   False
+   omniaid  crop q95  5%    orig 179/300       0.0 [0,0]  0.917     18/300   161/300    True   False
+   omniaid  crop q95  5% fp16fix 170/300      3.0 [-1,8]  0.912     18/300   157/300    True   False
+   omniaid  crop q95  5% taesdxl 229/300  -16.7 [-22,-9]  0.950     18/300   257/300    True    True
+   omniaid  full png  1%    orig 272/300       0.0 [0,0]  0.996      4/300              True   False
+   omniaid  full png  1% fp16fix 277/300     -1.7 [-4,1]  0.997      4/300              True   False
+   omniaid  full png  1% taesdxl 277/300     -1.7 [-6,2]  0.997      4/300              True   False
+   omniaid  full png  5%    orig 294/300       0.0 [0,0]  0.996      9/300              True   False
+   omniaid  full png  5% fp16fix 297/300     -1.0 [-2,0]  0.997      9/300              True   False
+   omniaid  full png  5% taesdxl 299/300     -1.7 [-3,0]  0.997      9/300              True   False
+   omniaid  full q95  1%    orig 144/300       0.0 [0,0]  0.955      2/300             False   False
+   omniaid  full q95  1% fp16fix 136/300      2.7 [-4,6]  0.962      2/300             False   False
+   omniaid  full q95  1% taesdxl 116/300      9.3 [4,16]  0.918      2/300             False   False
+   omniaid  full q95  5%    orig 244/300       0.0 [0,0]  0.955     17/300              True   False
+   omniaid  full q95  5% fp16fix 248/300     -1.3 [-4,2]  0.962     17/300              True   False
+   omniaid  full q95  5% taesdxl 199/300    15.0 [10,21]  0.918     17/300              True    True
+probe_clip  crop png  1%    orig 256/300       0.0 [0,0]  0.996      4/300    29/300    True   False
+probe_clip  crop png  1% fp16fix 259/300     -1.0 [-2,2]  0.995      4/300    33/300    True   False
+probe_clip  crop png  1% taesdxl 293/300  -12.3 [-22,-6]  0.999      4/300   251/300    True    True
+probe_clip  crop png  5%    orig 294/300       0.0 [0,0]  0.996     11/300   109/300    True   False
+probe_clip  crop png  5% fp16fix 291/300      1.0 [-0,2]  0.995     11/300   109/300    True   False
+probe_clip  crop png  5% taesdxl 299/300     -1.7 [-4,0]  0.999     11/300   285/300    True   False
+probe_clip  crop q95  1%    orig 150/300       0.0 [0,0]  0.972      2/300    14/300    True   False
+probe_clip  crop q95  1% fp16fix 154/300     -1.3 [-4,4]  0.971      2/300    13/300    True   False
+probe_clip  crop q95  1% taesdxl 237/300 -29.0 [-34,-21]  0.993      2/300   139/300    True    True
+probe_clip  crop q95  5%    orig 244/300       0.0 [0,0]  0.972     14/300    67/300    True   False
+probe_clip  crop q95  5% fp16fix 246/300     -0.7 [-3,2]  0.971     14/300    62/300    True   False
+probe_clip  crop q95  5% taesdxl 292/300 -16.0 [-22,-12]  0.993     14/300   244/300    True    True
+probe_dino  crop png  1%    orig  48/300       0.0 [0,0]  0.846      4/300     8/300   False   False
+probe_dino  crop png  1% fp16fix  52/300     -1.3 [-2,2]  0.845      4/300     8/300   False   False
+probe_dino  crop png  1% taesdxl  64/300     -5.3 [-9,1]  0.886      4/300    15/300   False   False
+probe_dino  crop png  5%    orig 126/300       0.0 [0,0]  0.846     10/300    23/300   False   False
+probe_dino  crop png  5% fp16fix 123/300      1.0 [-3,3]  0.845     10/300    21/300   False   False
+probe_dino  crop png  5% taesdxl 150/300   -8.0 [-13,-3]  0.886     10/300    44/300   False   False
+probe_dino  crop q95  1%    orig  77/300       0.0 [0,0]  0.851      4/300    13/300   False   False
+probe_dino  crop q95  1% fp16fix  77/300      0.0 [-2,3]  0.848      4/300    13/300   False   False
+probe_dino  crop q95  1% taesdxl  84/300     -2.3 [-7,3]  0.874      4/300    17/300   False   False
+probe_dino  crop q95  5%    orig 131/300       0.0 [0,0]  0.851     13/300    28/300   False   False
+probe_dino  crop q95  5% fp16fix 131/300      0.0 [-2,3]  0.848     13/300    27/300   False   False
+probe_dino  crop q95  5% taesdxl 137/300     -2.0 [-7,3]  0.874     13/300    43/300   False   False
+    univfd  crop png  1%    orig  67/300       0.0 [0,0]  0.855      3/300    21/300   False   False
+    univfd  crop png  1% fp16fix  65/300      0.7 [-1,3]  0.851      3/300    20/300   False   False
+    univfd  crop png  1% taesdxl 211/300 -48.0 [-54,-43]  0.977      3/300   219/300   False   False
+    univfd  crop png  5%    orig 126/300       0.0 [0,0]  0.855     10/300    45/300   False   False
+    univfd  crop png  5% fp16fix 121/300      1.7 [-1,5]  0.851     10/300    45/300   False   False
+    univfd  crop png  5% taesdxl 263/300 -45.7 [-51,-40]  0.977     10/300   262/300   False   False
+    univfd  crop q95  1%    orig  71/300       0.0 [0,0]  0.845      1/300    10/300   False   False
+    univfd  crop q95  1% fp16fix  72/300     -0.3 [-2,3]  0.843      1/300     9/300   False   False
+    univfd  crop q95  1% taesdxl 170/300 -33.0 [-38,-25]  0.952      1/300   165/300   False   False
+    univfd  crop q95  5%    orig 126/300       0.0 [0,0]  0.845     12/300    28/300   False   False
+    univfd  crop q95  5% fp16fix 119/300      2.3 [-2,5]  0.843     12/300    28/300   False   False
+    univfd  crop q95  5% taesdxl 213/300 -29.0 [-35,-24]  0.952     12/300   208/300   False   False
+
+Planned reading, lossless full frame, 1% FPR: HOLDS ['aero_own', 'npr'] 
+
+## runs/flux
+  detector frame fmt FPR decoder     TPR            drop  AUROC actual_FPR roundtrip  usable  effect
+  aero_own  crop png  1%    orig 383/400       0.0 [0,0]  0.998      2/400   374/400    True   False
+  aero_own  crop png  1%   taef1 174/400    52.2 [46,60]  0.926      2/400     2/400    True    True
+  aero_own  crop png  5%    orig 399/400       0.0 [0,0]  0.998     18/400   400/400    True   False
+  aero_own  crop png  5%   taef1 282/400    29.3 [24,37]  0.926     18/400    31/400    True    True
+  aero_own  crop q95  1%    orig 276/400       0.0 [0,0]  0.989      3/400    65/400    True   False
+  aero_own  crop q95  1%   taef1 160/400    29.0 [24,34]  0.912      3/400     3/400    True    True
+  aero_own  crop q95  5%    orig 376/400       0.0 [0,0]  0.989     14/400   270/400    True   False
+  aero_own  crop q95  5%   taef1 270/400    26.5 [22,32]  0.912     14/400    29/400    True    True
+  aero_own  full png  1%    orig 397/400       0.0 [0,0]  0.998      3/400              True   False
+  aero_own  full png  1%   taef1 170/400    56.8 [44,66]  0.941      3/400              True    True
+  aero_own  full png  5%    orig 400/400       0.0 [0,0]  0.998     16/400              True   False
+  aero_own  full png  5%   taef1 307/400    23.3 [16,32]  0.941     16/400              True    True
+  aero_own  full q95  1%    orig 279/400       0.0 [0,0]  0.991      3/400              True   False
+  aero_own  full q95  1%   taef1 151/400    32.0 [23,38]  0.931      3/400              True    True
+  aero_own  full q95  5%    orig 392/400       0.0 [0,0]  0.991     16/400              True   False
+  aero_own  full q95  5%   taef1 293/400    24.7 [18,30]  0.931     16/400              True    True
+ aero_sd15  crop png  1%    orig 267/400       0.0 [0,0]  0.966      3/400     3/400    True   False
+ aero_sd15  crop png  1%   taef1 247/400       5.0 [3,8]  0.958      3/400     3/400    True   False
+ aero_sd15  crop png  5%    orig 337/400       0.0 [0,0]  0.966     19/400    24/400    True   False
+ aero_sd15  crop png  5%   taef1 326/400       2.8 [1,5]  0.958     19/400    23/400    True   False
+ aero_sd15  crop q95  1%    orig 250/400       0.0 [0,0]  0.958      3/400     4/400    True   False
+ aero_sd15  crop q95  1%   taef1 232/400       4.5 [1,6]  0.947      3/400     4/400    True   False
+ aero_sd15  crop q95  5%    orig 325/400       0.0 [0,0]  0.958     16/400    19/400    True   False
+ aero_sd15  crop q95  5%   taef1 310/400       3.7 [2,6]  0.947     16/400    19/400    True   False
+     bfree  crop png  1%    orig 342/400       0.0 [0,0]  0.977      9/400   108/400    True   False
+     bfree  crop png  1%   taef1 354/400    -3.0 [-6,-0]  0.982      9/400   226/400    True   False
+     bfree  crop png  5%    orig 368/400       0.0 [0,0]  0.977     21/400   165/400    True   False
+     bfree  crop png  5%   taef1 374/400     -1.5 [-4,0]  0.982     21/400   285/400    True   False
+     bfree  crop q95  1%    orig 333/400       0.0 [0,0]  0.973      7/400    77/400    True   False
+     bfree  crop q95  1%   taef1 349/400    -4.0 [-7,-1]  0.980      7/400   197/400    True   False
+     bfree  crop q95  5%    orig 367/400       0.0 [0,0]  0.973     21/400   141/400    True   False
+     bfree  crop q95  5%   taef1 369/400     -0.5 [-4,2]  0.980     21/400   250/400    True   False
+     bfree  full png  1%    orig 347/400       0.0 [0,0]  0.990      1/400              True   False
+     bfree  full png  1%   taef1 368/400    -5.2 [-9,-2]  0.996      1/400              True   False
+     bfree  full png  5%    orig 385/400       0.0 [0,0]  0.990     20/400              True   False
+     bfree  full png  5%   taef1 393/400    -2.0 [-4,-1]  0.996     20/400              True   False
+     bfree  full q95  1%    orig 322/400       0.0 [0,0]  0.987      2/400              True   False
+     bfree  full q95  1%   taef1 351/400   -7.2 [-10,-3]  0.993      2/400              True   False
+     bfree  full q95  5%    orig 384/400       0.0 [0,0]  0.987     23/400              True   False
+     bfree  full q95  5%   taef1 394/400    -2.5 [-4,-1]  0.993     23/400              True   False
+   commfor  crop png  1%    orig 398/400       0.0 [0,0]  1.000      3/400   114/400    True   False
+   commfor  crop png  1%   taef1 399/400     -0.3 [-1,0]  1.000      3/400   277/400    True   False
+   commfor  crop png  5%    orig 399/400       0.0 [0,0]  1.000     22/400   215/400    True   False
+   commfor  crop png  5%   taef1 400/400     -0.2 [-1,0]  1.000     22/400   349/400    True   False
+   commfor  crop q95  1%    orig 386/400       0.0 [0,0]  0.998      1/400    23/400    True   False
+   commfor  crop q95  1%   taef1 387/400     -0.3 [-2,1]  0.999      1/400    55/400    True   False
+   commfor  crop q95  5%    orig 395/400       0.0 [0,0]  0.998     19/400    87/400    True   False
+   commfor  crop q95  5%   taef1 397/400     -0.5 [-2,1]  0.999     19/400   173/400    True   False
+   commfor  full png  1%    orig 385/400       0.0 [0,0]  0.999      5/400              True   False
+   commfor  full png  1%   taef1 385/400      0.0 [-2,1]  0.999      5/400              True   False
+   commfor  full png  5%    orig 399/400       0.0 [0,0]  0.999     17/400              True   False
+   commfor  full png  5%   taef1 399/400       0.0 [0,1]  0.999     17/400              True   False
+   commfor  full q95  1%    orig 341/400       0.0 [0,0]  0.994      4/400              True   False
+   commfor  full q95  1%   taef1 351/400     -2.5 [-6,0]  0.994      4/400              True   False
+   commfor  full q95  5%    orig 381/400       0.0 [0,0]  0.994     15/400              True   False
+   commfor  full q95  5%   taef1 385/400     -1.0 [-3,1]  0.994     15/400              True   False
+       npr  crop png  1%    orig 390/400       0.0 [0,0]  0.997      2/400   389/400    True   False
+       npr  crop png  1%   taef1 303/400    21.8 [11,31]  0.991      2/400   111/400    True    True
+       npr  crop png  5%    orig 400/400       0.0 [0,0]  0.997     17/400   398/400    True   False
+       npr  crop png  5%   taef1 382/400       4.5 [2,6]  0.991     17/400   339/400    True   False
+       npr  crop q95  1%    orig   1/400       0.0 [0,0]  0.386      9/400     0/400   False   False
+       npr  crop q95  1%   taef1   1/400      0.0 [-0,0]  0.401      9/400     0/400   False   False
+       npr  crop q95  5%    orig   3/400       0.0 [0,0]  0.386     17/400     9/400   False   False
+       npr  crop q95  5%   taef1   4/400     -0.3 [-1,1]  0.401     17/400     2/400   False   False
+       npr  full png  1%    orig 397/400       0.0 [0,0]  0.998      2/400              True   False
+       npr  full png  1%   taef1 350/400     11.8 [4,20]  0.996      2/400              True    True
+       npr  full png  5%    orig 400/400       0.0 [0,0]  0.998     19/400              True   False
+       npr  full png  5%   taef1 398/400       0.5 [0,1]  0.996     19/400              True   False
+       npr  full q95  1%    orig   0/400       0.0 [0,0]  0.431      6/400             False   False
+       npr  full q95  1%   taef1   0/400       0.0 [0,0]  0.444      6/400             False   False
+       npr  full q95  5%    orig   1/400       0.0 [0,0]  0.431     19/400             False   False
+       npr  full q95  5%   taef1   1/400       0.0 [0,0]  0.444     19/400             False   False
+   omniaid  crop png  1%    orig 392/400       0.0 [0,0]  0.999      4/400   387/400    True   False
+   omniaid  crop png  1%   taef1 399/400    -1.8 [-4,-0]  1.000      4/400   398/400    True   False
+   omniaid  crop png  5%    orig 399/400       0.0 [0,0]  0.999     13/400   391/400    True   False
+   omniaid  crop png  5%   taef1 400/400     -0.2 [-1,0]  1.000     13/400   400/400    True   False
+   omniaid  crop q95  1%    orig 111/400       0.0 [0,0]  0.911      3/400    59/400   False   False
+   omniaid  crop q95  1%   taef1 163/400  -13.0 [-18,-9]  0.941      3/400    70/400   False   False
+   omniaid  crop q95  5%    orig 232/400       0.0 [0,0]  0.911     17/400   122/400    True   False
+   omniaid  crop q95  5%   taef1 275/400  -10.8 [-15,-7]  0.941     17/400   170/400    True    True
+   omniaid  full png  1%    orig 330/400       0.0 [0,0]  0.985      9/400              True   False
+   omniaid  full png  1%   taef1 380/400  -12.5 [-19,-8]  0.997      9/400              True    True
+   omniaid  full png  5%    orig 376/400       0.0 [0,0]  0.985     14/400              True   False
+   omniaid  full png  5%   taef1 394/400    -4.5 [-7,-2]  0.997     14/400              True   False
+   omniaid  full q95  1%    orig  95/400       0.0 [0,0]  0.777      4/400             False   False
+   omniaid  full q95  1%   taef1 148/400 -13.2 [-18,-10]  0.876      4/400             False   False
+   omniaid  full q95  5%    orig 149/400       0.0 [0,0]  0.777     19/400             False   False
+   omniaid  full q95  5%   taef1 224/400 -18.8 [-23,-14]  0.876     19/400             False   False
+probe_clip  crop png  1%    orig 265/400       0.0 [0,0]  0.989      3/400     6/400    True   False
+probe_clip  crop png  1%   taef1 366/400 -25.3 [-29,-14]  0.998      3/400   136/400    True    True
+probe_clip  crop png  5%    orig 375/400       0.0 [0,0]  0.989     16/400    58/400    True   False
+probe_clip  crop png  5%   taef1 399/400   -6.0 [-10,-3]  0.998     16/400   287/400    True   False
+probe_clip  crop q95  1%    orig 146/400       0.0 [0,0]  0.954      1/400     3/400   False   False
+probe_clip  crop q95  1%   taef1 193/400  -11.8 [-17,-8]  0.976      1/400    18/400   False   False
+probe_clip  crop q95  5%    orig 293/400       0.0 [0,0]  0.954     17/400    26/400    True   False
+probe_clip  crop q95  5%   taef1 337/400  -11.0 [-14,-7]  0.976     17/400    97/400    True    True
+probe_dino  crop png  1%    orig 126/400       0.0 [0,0]  0.888      3/400     2/400   False   False
+probe_dino  crop png  1%   taef1 132/400     -1.5 [-3,4]  0.892      3/400     4/400   False   False
+probe_dino  crop png  5%    orig 223/400       0.0 [0,0]  0.888     22/400    23/400    True   False
+probe_dino  crop png  5%   taef1 228/400     -1.2 [-4,1]  0.892     22/400    28/400    True   False
+probe_dino  crop q95  1%    orig 124/400       0.0 [0,0]  0.863      1/400     6/400   False   False
+probe_dino  crop q95  1%   taef1 122/400      0.5 [-1,3]  0.865      1/400     6/400   False   False
+probe_dino  crop q95  5%    orig 200/400       0.0 [0,0]  0.863     20/400    23/400    True   False
+probe_dino  crop q95  5%   taef1 206/400     -1.5 [-3,1]  0.865     20/400    34/400    True   False
+    univfd  crop png  1%    orig   9/400       0.0 [0,0]  0.725      3/400     7/400   False   False
+    univfd  crop png  1%   taef1  33/400   -6.0 [-10,-3]  0.821      3/400    49/400   False   False
+    univfd  crop png  5%    orig  46/400       0.0 [0,0]  0.725     15/400    19/400   False   False
+    univfd  crop png  5%   taef1 108/400 -15.5 [-19,-10]  0.821     15/400   119/400   False   False
+    univfd  crop q95  1%    orig  11/400       0.0 [0,0]  0.712      5/400     5/400   False   False
+    univfd  crop q95  1%   taef1  24/400    -3.2 [-6,-1]  0.783      5/400    22/400   False   False
+    univfd  crop q95  5%    orig  55/400       0.0 [0,0]  0.712     17/400    27/400   False   False
+    univfd  crop q95  5%   taef1  76/400    -5.2 [-9,-3]  0.783     17/400    80/400   False   False
+
+Planned reading, lossless full frame, 1% FPR: HOLDS ['aero_own', 'npr', 'omniaid'] 
+
