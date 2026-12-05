@@ -1,0 +1,10 @@
+{
+ "taesdxl_scale_psnr": {
+  "scaled": 29.31122447139149,
+  "unscaled": 10.284486292966712
+ },
+ "taesdxl_takes_scaled_latent": true,
+ "psnr_fp16fix_vs_orig_1024": 47.08419486812967,
+ "psnr_taesdxl_vs_orig_1024": 30.410851752833867,
+ "psnr_roundtrip_orig_vs_real": 25.227611718488756
+}
