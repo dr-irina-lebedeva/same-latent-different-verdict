@@ -1,0 +1,15 @@
+torch 2.8.0, diffusers 0.35.2, huggingface_hub 0.36.2
+Files as used (A1 loads fp16 variants; ft-MSE has a single fp32 file, cast to fp16 as in the main run):
+sd2-community/stable-diffusion-2-base         vae  diffusion_pytorch_model.fp16.safetensors   snapshot f5bc1bd9 sha256 3e4c08995484ee61
+CompVis/stable-diffusion-v1-1                 vae  diffusion_pytorch_model.fp16.safetensors   snapshot 574555a6 sha256 4fbcf0ebe55a0984
+stabilityai/sd-vae-ft-mse                     .    diffusion_pytorch_model.safetensors        snapshot 31f26fde sha256 a1d993488569e928
+stable-diffusion-v1-5/stable-diffusion-v1-5   vae  diffusion_pytorch_model.safetensors        snapshot 451f4fe1 sha256 a2b5134f4dbc140d
+
+SD2-base vs sd-vae-ft-mse decoder: 140 tensors (49,490,199 values), names and shapes equal, 140/140 tensors bit-identical at fp16, max |diff| = 0
+SD2-base vs sd-vae-ft-mse encoder: 108 tensors (34,163,664 values), names and shapes equal, 108/108 tensors bit-identical at fp16, max |diff| = 0
+SD1-1 vs SD1.5 decoder: 140 tensors (49,490,199 values), names and shapes equal, 140/140 tensors bit-identical at fp16, max |diff| = 0
+SD1-1 vs SD1.5 encoder: 108 tensors (34,163,664 values), names and shapes equal, 108/108 tensors bit-identical at fp16, max |diff| = 0
+SD2-base vs SD1.5 decoder: 140 tensors (49,490,199 values), names and shapes equal, 0/140 tensors bit-identical at fp16, max |diff| = 1.29
+SD1.5 vs sd-vae-ft-mse encoder: 108 tensors (34,163,664 values), names and shapes equal, 108/108 tensors bit-identical at fp16, max |diff| = 0
+
+RESULT: SD2-base decoder == sd-vae-ft-mse decoder: True | SD1-1 decoder == SD1.5 decoder: True

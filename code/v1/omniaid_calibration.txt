@@ -1,0 +1,7 @@
+calib coco n=1000 nominal 1% thr 0.777 actual FPR 1/300 | orig 278 AUROC 0.998; ftmse 161 drop 39 [32,45] AUROC 0.972; taesd 203 drop 25 [14,30] AUROC 0.991; cons 115 drop 54 [44,58] AUROC 0.954
+calib coco n=1000 nominal 5% thr 0.580 actual FPR 13/300 | orig 295 AUROC 0.998; ftmse 244 drop 17 [9,23] AUROC 0.972; taesd 283 drop 4 [1,7] AUROC 0.991; cons 222 drop 24 [17,32] AUROC 0.954
+calib native n=700 nominal 1% thr 0.360 actual FPR 4/300 | orig 299 AUROC 1.000; ftmse 284 drop 5 [2,9] AUROC 0.997; taesd 297 drop 1 [-0,2] AUROC 0.999; cons 271 drop 9 [5,15] AUROC 0.995
+calib native n=700 nominal 5% thr 0.235 actual FPR 18/300 | orig 300 AUROC 1.000; ftmse 299 drop 0 [0,1] AUROC 0.997; taesd 299 drop 0 [0,1] AUROC 0.999; cons 294 drop 2 [0,4] AUROC 0.995
+calib ds448 n=700 nominal 1% thr 0.381 actual FPR 5/300 | orig 299 AUROC 1.000; ftmse 281 drop 6 [3,9] AUROC 0.997; taesd 297 drop 1 [-0,2] AUROC 0.999; cons 265 drop 11 [6,16] AUROC 0.994
+calib ds448 n=700 nominal 5% thr 0.262 actual FPR 15/300 | orig 300 AUROC 1.000; ftmse 298 drop 1 [0,3] AUROC 0.997; taesd 299 drop 0 [0,1] AUROC 0.999; cons 291 drop 3 [1,6] AUROC 0.994
+score quantiles (5/50/95%) after q95: {'orig': [0.73, 0.93, 0.98], 'ftmse': [0.35, 0.79, 0.95], 'taesd': [0.55, 0.86, 0.96], 'cons': [0.29, 0.71, 0.93]} coco real [0.04, 0.16, 0.57]

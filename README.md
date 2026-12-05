@@ -35,6 +35,7 @@ It prints AUROC, TPR with the original decoder, the TPR drop for each alternativ
 - `reproduce_table1.py`: Table 1 from the stored scores (numpy and pandas only).
 - `code/`: generation, decoding and scoring pipelines (GPU), analysis and figure scripts (CPU), the reading rules fixed before the later experiments, and the environment (pip freezes, model revisions, weight checksums).
 - `scores/`: per-image detector scores and run reports for every run in the paper (SD1.5 main run and pilot, SDXL, FLUX.1, JPEG and the add-on experiments).
+- `code/v1/` and `scores/v1/`: the experiments added in the arXiv version (official AEROBLADE, never-JPEG RAW control, OmniAID, SDXL full frames, FLUX.1 at N=400), with their plans, reports, the RAW bootstrap and the SD2 / ft-MSE weight check; see [scores/v1/README.md](scores/v1/README.md).
 
 Images are not included because of their size; every image is regenerated deterministically from the stored seeds and manifests. The full map from each table and figure to its script and data, the GPU commands with their requirements, model versions and the score-file format are in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
